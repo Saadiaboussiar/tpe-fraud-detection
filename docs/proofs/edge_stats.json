@@ -1,0 +1,27 @@
+{
+  "gateway_id": "GW-AGADIR",
+  "received": 8397,
+  "validated": 8232,
+  "rejected": 124,
+  "duplicates": 41,
+  "suspects": 33,
+  "reject_reasons": {
+    "date_future": 41,
+    "montant_non_positif": 42,
+    "champ_manquant": 41
+  },
+  "files_written": {
+    "transactions": 9,
+    "rejets": 1
+  },
+  "rows_written": {
+    "transactions": 8232,
+    "rejets": 124
+  },
+  "gate_received_equals_sum": true,
+  "expected_from_simulator": {
+    "validated": 8232,
+    "rejected": 124,
+    "duplicates": 41
+  }
+}

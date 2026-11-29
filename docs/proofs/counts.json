@@ -1,0 +1,32 @@
+{
+  "emitted_expected": 8397,
+  "by_kind": {
+    "fraud_amount": 77,
+    "fraud_burst": 88,
+    "invalid_duplicate": 41,
+    "invalid_future_date": 41,
+    "invalid_missing_field": 41,
+    "invalid_negative_amount": 42,
+    "legit_unusual": 40,
+    "normal": 8027
+  },
+  "expected_duplicates": 41,
+  "expected_rejected_by_edge": 124,
+  "expected_valid_after_edge": 8232,
+  "fraud_transactions": 165,
+  "fraud_rate_among_valid": 0.02,
+  "params": {
+    "start": "2026-01-05",
+    "days": 35,
+    "fraud_rate": 0.02,
+    "invalid_rate": 0.02,
+    "legit_rate": 0.005,
+    "confirm_days": [
+      3,
+      21
+    ],
+    "seed": 42,
+    "id_prefix": "TX"
+  },
+  "emitted": 8397
+}

@@ -1,0 +1,27 @@
+{
+  "detail": "burst_2",
+  "card_id": "CARD-00039",
+  "terminal_id": "TPE-010",
+  "transaction_ids": [
+    "TX-0005793",
+    "TX-0005794",
+    "TX-0005795",
+    "TX-0005796",
+    "TX-0005797",
+    "TX-0005798",
+    "TX-0005799",
+    "TX-0005800",
+    "TX-0005801"
+  ],
+  "suspect_edge": {
+    "TX-0005793": false,
+    "TX-0005794": false,
+    "TX-0005795": false,
+    "TX-0005796": false,
+    "TX-0005797": false,
+    "TX-0005798": true,
+    "TX-0005799": true,
+    "TX-0005800": true,
+    "TX-0005801": true
+  }
+}
