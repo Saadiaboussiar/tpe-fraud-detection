@@ -1,0 +1,37 @@
+{
+  "sent": [
+    "/Volumes/tpe_fraud/landing/iot/transactions/transactions_GW-AGADIR_20261128T215621_00001_357f2f55.parquet",
+    "/Volumes/tpe_fraud/landing/iot/transactions/transactions_GW-AGADIR_20261128T215621_00002_805e28b3.parquet",
+    "/Volumes/tpe_fraud/landing/iot/transactions/transactions_GW-AGADIR_20261128T215621_00003_08903354.parquet",
+    "/Volumes/tpe_fraud/landing/iot/transactions/transactions_GW-AGADIR_20261128T215622_00004_5332099b.parquet",
+    "/Volumes/tpe_fraud/landing/iot/transactions/transactions_GW-AGADIR_20261128T215622_00005_bb1d845a.parquet",
+    "/Volumes/tpe_fraud/landing/iot/transactions/transactions_GW-AGADIR_20261128T215623_00006_e2f4f81d.parquet",
+    "/Volumes/tpe_fraud/landing/iot/transactions/transactions_GW-AGADIR_20261128T215623_00007_8fab5f23.parquet",
+    "/Volumes/tpe_fraud/landing/iot/transactions/transactions_GW-AGADIR_20261128T215624_00008_4825fb66.parquet",
+    "/Volumes/tpe_fraud/landing/iot/transactions/transactions_GW-AGADIR_20261128T215656_00009_1ed19794.parquet",
+    "/Volumes/tpe_fraud/landing/iot/rejets/rejets_GW-AGADIR_20261128T215656_00001_b6000e6f.parquet",
+    "/Volumes/tpe_fraud/landing/bank/cartes.csv",
+    "/Volumes/tpe_fraud/landing/bank/clients.csv",
+    "/Volumes/tpe_fraud/landing/bank/commercants.csv",
+    "/Volumes/tpe_fraud/landing/bank/fraudes_confirmees.csv"
+  ],
+  "skipped_already_sent": 0,
+  "failed": [],
+  "totals_since_start": {
+    "transactions": {
+      "files": 9,
+      "rows": 8232,
+      "bytes": 240627
+    },
+    "rejets": {
+      "files": 1,
+      "rows": 124,
+      "bytes": 9369
+    },
+    "bank": {
+      "files": 4,
+      "rows": 535,
+      "bytes": 41376
+    }
+  }
+}
