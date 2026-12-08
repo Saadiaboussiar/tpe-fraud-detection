@@ -5,10 +5,14 @@
 # MAGIC **Entree** : `/Volumes/tpe_fraud/landing/iot/rejets` (fichiers Parquet deposes par `edge/upload.py`)
 # MAGIC **Sortie** : table Delta `tpe_fraud.quarantaine.rejets` avec `niveau_rejet = 'Edge'`
 # MAGIC
+# MAGIC MVP 2 : la colonne `flux` indique l'origine du rejet (`transactions` ou `etat_tpe`, la telemetrie).
+# MAGIC `mergeSchema` complete la table existante du MVP 1 (les anciennes lignes ont `flux` a null).
+# MAGIC
 # MAGIC Le notebook Silver ajoutera plus tard, dans la meme table, les rejets de niveau `Silver`.
 # MAGIC Un checkpoint par source : **ne jamais le supprimer**.
 # MAGIC
-# MAGIC **Verification** : renseigner le widget `expected_rows` avec le total de lignes `rejets` du rapport d'envoi.
+# MAGIC **Verification** : renseigner le widget `expected_rows` avec le total de lignes `rejets` du rapport d'envoi
+# MAGIC (transactions et telemetrie confondues).
 
 # COMMAND ----------
 
@@ -30,6 +34,7 @@ SCHEMA = StructType([
     StructField("message_brut", StringType()),
     StructField("raison_rejet", StringType()),
     StructField("niveau_rejet", StringType()),
+    StructField("flux", StringType()),
     StructField("gateway_id", StringType()),
     StructField("date_rejet", StringType()),
 ])
@@ -45,6 +50,7 @@ query = (
     .withColumn("_ingested_at", F.current_timestamp())
     .writeStream
     .option("checkpointLocation", CHECKPOINT)
+    .option("mergeSchema", "true")       # ajoute la colonne flux a la table du MVP 1
     .trigger(availableNow=True)          # lit les nouveaux fichiers, puis s'arrete
     .toTable(TABLE)
 )
@@ -70,5 +76,5 @@ else:
 
 # COMMAND ----------
 
-display(df.groupBy("niveau_rejet", "raison_rejet").count().orderBy("count", ascending=False))
+display(df.groupBy("flux", "niveau_rejet", "raison_rejet").count().orderBy("count", ascending=False))
 display(df.limit(10))

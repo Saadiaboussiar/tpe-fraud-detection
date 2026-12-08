@@ -6,12 +6,14 @@
 # MAGIC **Sortie** : table Delta `tpe_fraud.bronze.transactions` (ajout seulement, jamais modifiee)
 # MAGIC
 # MAGIC - schema explicite (le meme que celui ecrit par l'Edge)
+# MAGIC - MVP 2 : colonne `ville` ajoutee par l'Edge ; `mergeSchema` complete la table existante du MVP 1
+# MAGIC   (les anciennes lignes ont `ville` a null)
 # MAGIC - un dossier de controle (checkpoint) par source : **ne jamais le supprimer** (sinon tout est relu en double)
 # MAGIC - ajoute `_source_file` et `_ingested_at`
 # MAGIC - mode : lit les nouveaux fichiers puis s'arrete, lance a la main
 # MAGIC
 # MAGIC **Verification** : renseigner le widget `expected_rows` avec le total de lignes `transactions` du rapport d'envoi
-# MAGIC (`data/sim/upload_report.json`, section `totals_since_start`).
+# MAGIC (`data/upload_databricks_report.json`, section `totals_since_start`).
 
 # COMMAND ----------
 
@@ -45,6 +47,7 @@ SCHEMA = StructType([
     StructField("suspect", BooleanType()),
     StructField("raison_suspect", StringType()),
     StructField("gateway_id", StringType()),
+    StructField("ville", StringType()),
     StructField("edge_timestamp", StringType()),
 ])
 
@@ -59,6 +62,7 @@ query = (
     .withColumn("_ingested_at", F.current_timestamp())
     .writeStream
     .option("checkpointLocation", CHECKPOINT)
+    .option("mergeSchema", "true")       # ajoute la colonne ville a la table du MVP 1
     .trigger(availableNow=True)          # lit les nouveaux fichiers, puis s'arrete
     .toTable(TABLE)
 )
@@ -89,4 +93,5 @@ else:
 # COMMAND ----------
 
 display(df.groupBy("suspect", "raison_suspect").count())
+display(df.groupBy("ville", "gateway_id").count().orderBy("ville"))
 display(df.orderBy("_ingested_at", ascending=False).limit(10))

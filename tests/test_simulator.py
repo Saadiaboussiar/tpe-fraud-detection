@@ -120,3 +120,15 @@ def test_same_seed_gives_same_messages():
     a = build_events(cartes, profiles, terminaux, mcc_of, days=7, seed=5)[0]
     b = build_events(cartes, profiles, terminaux, mcc_of, days=7, seed=5)[0]
     assert [e["msg"] for e in a] == [e["msg"] for e in b]
+
+
+def test_mvp1_profile_reproduces_the_reference_run():
+    """Les chiffres de la Tache 1 doivent toujours etre retrouves avec la graine 42 (profil mvp1)."""
+    _, cartes, commercants, profiles, terminaux = generate(seed=42)
+    mcc_of = dict(zip(commercants["merchant_id"], commercants["mcc"]))
+    _, _, _, counts = build_events(cartes, profiles, terminaux, mcc_of, seed=42)
+    assert counts["emitted_expected"] == 8397
+    assert counts["expected_valid_after_edge"] == 8232
+    assert counts["expected_rejected_by_edge"] == 124
+    assert counts["expected_duplicates"] == 41
+    assert counts["fraud_transactions"] == 165
